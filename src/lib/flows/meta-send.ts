@@ -67,9 +67,10 @@ async function engineSendBase(
 ): Promise<{ whatsapp_message_id: string }> {
   const db = supabaseAdmin()
 
-  const recipient = await resolveEngineRecipient(db, args)
-
-  const creds = await loadAccountMetaCredentials(db, args.accountId)
+  const [recipient, creds] = await Promise.all([
+    resolveEngineRecipient(db, args),
+    loadAccountMetaCredentials(db, args.accountId),
+  ])
 
   const waMessageId = await sendWithPhoneVariants(
     db,
